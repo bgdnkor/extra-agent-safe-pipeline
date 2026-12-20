@@ -39,3 +39,21 @@ It proves the integration shape on loopback, not a deployment, and not that the 
 the API around the gateway: that is the network's job ([trust boundary](../../docs/trust-boundary.md)).
 The page that goes with it is [Python agents](../../docs/frameworks/python.md). All identities and
 records are synthetic.
+
+## Streamable HTTP MCP demo
+
+[`src/mcp_battle_training.py`](./src/mcp_battle_training.py) reuses `Gateway` and `governed_result`
+from `src/agent.py` to govern Streamable HTTP MCP (`2025-03-26`) tool calls — allowing read-only
+discovery/queries (`list_ladders`) while blocking mutating tool calls (`create_bot`, `retry: never`)
+before they commit:
+
+```bash
+# Offline self-test against a loopback mock AgentSafe + MCP server
+python3 src/mcp_battle_training.py
+
+# Route through a running agentsafe proxy gateway
+python3 src/mcp_battle_training.py --gateway http://127.0.0.1:8080
+
+# Live read-only probe against keyless public https://api.battle.training/mcp
+python3 src/mcp_battle_training.py --live
+```
